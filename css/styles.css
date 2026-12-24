@@ -1,0 +1,82 @@
+body {
+    min-height: 100dvh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgb(210, 210, 210);
+}
+
+.game-rect {
+    position: relative;
+    width: 1115px;
+    height: 360px;
+    overflow: hidden;
+    background-image: url("../images/background.png");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+}
+
+.hero {
+    position: absolute;
+    bottom: 45px;
+    left: 60px;
+    width: 35px;
+    height: 60px;
+    background-color: rgb(84, 84, 84);
+}
+
+.game-rect {
+    position: relative;
+    width: 1115px;
+    height: 360px;
+    overflow: hidden;
+
+    background-image: url("../images/background.png");
+    background-size: auto 360px;
+    background-repeat: repeat-x;
+
+    animation: passThrough 20s linear infinite;
+}
+
+@keyframes passThrough {
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: -1115px 0;
+    }
+}
+
+/* Препятствия */
+
+.obstacle {
+    position: absolute;
+    bottom: 45px;
+    animation: obstacleMove 4s linear forwards;
+}
+
+.cactus {
+    width: 25px;
+    height: 45px;
+    background-color: #347d42;
+}
+
+.rock {
+    width: 35px;
+    height: 25px;
+    background-color: #777777;
+    border-radius: 8px 8px 3px 3px;
+}
+
+@keyframes obstacleMove {
+    from {
+        right: -40px;
+    }
+
+    to {
+        right: 1150px;
+    }
+}
+
