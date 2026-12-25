@@ -5,16 +5,21 @@ const jumpHeight = 105;
 const jumpDuration = 600;
 
 let isJumping = false;
+let isGameOver = false;
+let obstacleTimeout;
+let collisionTimer;
 
 // Прыжок динозавра
 function jump() {
-    if (isJumping) return;
+    if (isJumping || isGameOver) return;
 
     isJumping = true;
 
     let startTime = null;
 
     function animate(timestamp) {
+        if (isGameOver) return;
+
         if (!startTime) startTime = timestamp;
 
         const progress = Math.min((timestamp - startTime) / jumpDuration, 1);
@@ -42,8 +47,41 @@ document.addEventListener("keydown", (event) => {
     }
 });
 
+// Остановка игры при столкновении
+function endGame() {
+    if (isGameOver) return;
+
+    isGameOver = true;
+    gameField.classList.add("stopped");
+    clearTimeout(obstacleTimeout);
+    clearInterval(collisionTimer);
+}
+
+// Проверка столкновения с препятствиями
+function checkCollision() {
+    if (isGameOver) return;
+
+    const heroRect = hero.getBoundingClientRect();
+    const obstacles = gameField.querySelectorAll(".obstacle");
+
+    for (const obstacle of obstacles) {
+        const obstacleRect = obstacle.getBoundingClientRect();
+        const collided = heroRect.left < obstacleRect.right &&
+            heroRect.right > obstacleRect.left &&
+            heroRect.top < obstacleRect.bottom &&
+            heroRect.bottom > obstacleRect.top;
+
+        if (collided) {
+            endGame();
+            return;
+        }
+    }
+}
+
 // Препятствия
 function createObstacle() {
+    if (isGameOver) return;
+
     const obstacle = document.createElement("div");
 
     const types = ["cactus", "rock", "bird", "bush", "spikes", "log", "box"];
@@ -58,8 +96,9 @@ function createObstacle() {
     });
 
     const randomTime = Math.random() * 1500 + 1000;
-    setTimeout(createObstacle, randomTime);
+    obstacleTimeout = setTimeout(createObstacle, randomTime);
 }
 
 createObstacle();
+collisionTimer = setInterval(checkCollision, 20);
 

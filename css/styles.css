@@ -39,6 +39,11 @@ body {
     animation: passThrough 20s linear infinite;
 }
 
+.game-rect.stopped,
+.game-rect.stopped .obstacle {
+    animation-play-state: paused;
+}
+
 @keyframes passThrough {
     from {
         background-position: 0 0;
