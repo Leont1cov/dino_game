@@ -10,7 +10,7 @@
 
 ## Снимок экрана с игровым процессом и ссылка на сайт
 
-Скриншот игрового процесса пока не добавлен. GitHub Pages для проекта пока не настроен.
+![](./images/screenshot.png)
 
 Репозиторий: [Leont1cov/dino_game](https://github.com/Leont1cov/dino_game)
 
